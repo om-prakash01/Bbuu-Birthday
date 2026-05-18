@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Bbuu!!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="fairy-lights"></div>
+    <div class="floating-bg-elements" id="floatingBg"></div>
+
+    <section id="screen1" class="screen active">
+        <div class="content-wrapper">
+            <h1 class="welcome-title">Happy happy birthday mera baccha!!!</h1>
+            
+            <div class="bear-container">
+                <svg viewBox="0 0 200 200" class="cute-bear">
+                    <circle cx="65" cy="55" r="20" fill="#fff" stroke="#ffb6c1" stroke-width="4"/>
+                    <circle cx="135" cy="55" r="20" fill="#fff" stroke="#ffb6c1" stroke-width="4"/>
+                    <circle cx="65" cy="55" r="10" fill="#ffb6c1"/>
+                    <circle cx="135" cy="55" r="10" fill="#ffb6c1"/>
+                    <circle cx="100" cy="110" r="50" fill="#fff" stroke="#ffb6c1" stroke-width="4"/>
+                    <ellipse cx="100" cy="95" rx="55" ry="45" fill="#fff" stroke="#ffb6c1" stroke-width="4"/>
+                    <circle cx="75" cy="90" r="6" fill="#333"/>
+                    <circle cx="125" cy="90" r="6" fill="#333"/>
+                    <ellipse cx="70" cy="100" rx="10" ry="6" fill="#ffccd5" opacity="0.7"/>
+                    <ellipse cx="130" cy="100" rx="10" ry="6" fill="#ffccd5" opacity="0.7"/>
+                    <ellipse cx="100" cy="98" rx="8" ry="5" fill="#666"/>
+                    <path d="M 94 105 Q 100 112 106 105" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M 100 103 L 100 106" stroke="#333" stroke-width="2"/>
+                </svg>
+            </div>
+
+            <h2 class="welcome-subtitle">Something for you bbuu!!</h2>
+            <button class="btn main-btn" onclick="goToScreen(2)">Lets Go</button>
+        </div>
+    </section>
+
+    <section id="screen2" class="screen">
+        <div class="content-wrapper centered-content">
+            <button class="btn surprise-btn" onclick="triggerSurprise()">💡 SURPRISE, CLICK!</button>
+        </div>
+    </section>
+
+    <section id="screen3" class="screen">
+        <div class="burst-container" id="burstContainer"></div>
+        
+        <div class="content-wrapper centered-content">
+            <div class="heart-box-wrapper" onclick="openHeartBox()">
+                <div class="heart-box" id="heartBox">
+                    <div class="heart-half left"></div>
+                    <div class="heart-half right"></div>
+                    <div class="box-ribbon"></div>
+                </div>
+            </div>
+        </div>
+        <div class="smoke-overlay" id="smokeOverlay"></div>
+    </section>
+
+    <section id="screen4" class="screen">
+        <div class="content-wrapper standard-layout">
+            <div class="falling-letters-container" id="fallingContainer"></div>
+            
+            <div class="center-reveal-msg" id="centerRevealMsg">
+                wish you a happiest birthday in the world betu my cute pookie
+            </div>
+
+            <div class="countdown-display" id="countdownDisplay"></div>
+
+            <button class="btn action-btn hidden-element" id="cutCakeBtn" onclick="initiateCakeScreen()">Cut the Cake</button>
+        </div>
+    </section>
+
+    <section id="screen5" class="screen">
+        <div class="content-wrapper standard-layout">
+            <h2 class="decorated-header">Drag the Knife Across to Cut!</h2>
+            
+            <div class="cake-container">
+                <div class="cake-glow"></div>
+                <div class="candle">
+                    <div class="flame" id="flame"></div>
+                </div>
+                <div class="cake-tier top-tier"></div>
+                <div class="cake-tier base-tier"></div>
+                <div class="cake-cut-line" id="cutLine"></div>
+                <div class="knife-element" id="knife">🔪</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screen6" class="screen">
+        <div class="content-wrapper standard-layout">
+            <h2 class="decorated-header">Tap Each Secret Wish Card ✨</h2>
+            
+            <div class="cards-matrix">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">💝<br>Wish 1</div>
+                        <div class="card-back">May your gorgeous smile never fade, and your life be filled with endless peace, health, and limitless happiness, bbuu!</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">👑<br>Wish 2</div>
+                        <div class="card-back">May every dream you hold in your heart come true, and may you always stand strong and successful in everything you do!</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">✨<br>Wish 3</div>
+                        <div class="card-back">I wish to always protect you, cherish you, keep you safe from every sorrow, and stay by your side forever, my baccha!</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn action-btn hidden-element" id="bbyyClickBtn" onclick="goToScreen(7)">bbyy click me</button>
+        </div>
+    </section>
+
+    <section id="screen7" class="screen">
+        <div class="letter-scroll-wrapper">
+            <header class="letter-header">
+                <h3>special message for you bbuu with lots of love</h3>
+                <h1>dear Navu ji</h1>
+            </header>
+            
+            <article class="letter-body-paragraph">
+                Happy birthday to my cute little bbyy i love you so much bbyy this is for my bbuu whom i love the most in this entire world the one who takes care of me the one who gets angry in little things but behind this anger there a lot of care and love is hidden just because of these things this anger comes out. One the most beautiful person in this world in my life its only you and you mera baccha thank you for coming in my life thanku for being in my life stay happy always baccha i hope you love this bbyy
+            </article>
+            
+            <footer class="letter-signature-footer">
+                by momo
+            </footer>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

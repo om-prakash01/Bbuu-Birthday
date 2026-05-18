@@ -1,0 +1,593 @@
+/* ==========================================================================
+   GLOBAL RESET & FONTS SYSTEM
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffeef2;
+    color: #4a4a4a;
+}
+
+/* ==========================================================================
+   ROMANTIC GLOBAL DECORATIONS (Hanging Lights & Floating Accents)
+   ========================================================================== */
+.fairy-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 45px;
+    background-image: radial-gradient(circle, #fff 10%, transparent 20%), 
+                      radial-gradient(circle, #ffccd5 15%, transparent 25%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    border-bottom: 2px dashed #ffb6c1;
+    z-index: 999;
+    opacity: 0.85;
+    animation: glowLights 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glowLights {
+    from { filter: drop-shadow(0 0 2px #fff); }
+    to { filter: drop-shadow(0 0 8px #ff6b8b); }
+}
+
+.floating-bg-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bg-decor {
+    position: absolute;
+    bottom: -10%;
+    font-size: 20px;
+    opacity: 0.45;
+    animation: floatUpward 7s linear infinite;
+}
+
+@keyframes floatUpward {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   FULL SCREEN LAYOUT CONTROLLER
+   ========================================================================== */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    z-index: 5;
+    padding: 60px 24px 30px 24px; /* Standard spaced boundary cushion */
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+.content-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    position: relative;
+}
+
+.centered-content {
+    justify-content: center !important;
+}
+
+.standard-layout {
+    justify-content: flex-start !important;
+    gap: 25px;
+}
+
+/* ==========================================================================
+   BUTTONS STYLING DICTIONARY
+   ========================================================================== */
+.btn {
+    border: none;
+    outline: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 107, 139, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.main-btn {
+    background: #ffffff;
+    color: #ff6b8b;
+    border: 2px solid #ffccd5;
+}
+
+.surprise-btn {
+    background: linear-gradient(135deg, #ff6b8b, #ff8da1);
+    color: #ffffff;
+    font-size: 18px;
+    padding: 18px 45px;
+    animation: heartPulse 2s infinite;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #ff6b8b, #ff477e);
+    color: white;
+    margin-top: auto;
+    margin-bottom: 10px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heartPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); box-shadow: 0 10px 25px rgba(255, 107, 139, 0.5); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   SCREEN 1 SPECIFIC DECORATIONS
+   ========================================================================== */
+.welcome-title {
+    font-size: 26px;
+    color: #ff477e;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 15px;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.bear-container {
+    width: 160px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cute-bear {
+    width: 100%;
+    height: 100%;
+    animation: gentleBob 3s ease-in-out infinite alternate;
+}
+
+.welcome-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #ff477e;
+    text-align: center;
+}
+
+@keyframes gentleBob {
+    from { transform: translateY(0) rotate(-2deg); }
+    to { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* ==========================================================================
+   SCREEN 3 SPECIFIC DECORATIONS (Structural CSS Heart Box Layer)
+   ========================================================================== */
+.heart-box-wrapper {
+    width: 150px;
+    height: 150px;
+    position: relative;
+    cursor: pointer;
+    animation: heartFloat 2.5s ease-in-out infinite alternate;
+}
+
+.heart-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.47, 0, 0.745, 0.715);
+}
+
+.heart-half {
+    position: absolute;
+    width: 80px;
+    height: 130px;
+    background: linear-gradient(to bottom, #ff527b, #ff7597);
+    border-radius: 50px 50px 0 0;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.5s ease;
+}
+
+.left {
+    left: 75px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+}
+
+.right {
+    left: -5px;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+}
+
+/* Open Animation states triggered by JS code */
+.heart-box.opened .left {
+    transform: rotate(-75deg) translate(-20px, -10px);
+}
+
+.heart-box.opened .right {
+    transform: rotate(75deg) translate(20px, -10px);
+}
+
+.box-ribbon {
+    position: absolute;
+    top: 55px;
+    left: 25px;
+    width: 100px;
+    height: 16px;
+    background: #ffd700;
+    z-index: 12;
+    transform: rotate(0deg);
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.heart-box.opened .box-ribbon {
+    opacity: 0;
+}
+
+@keyframes heartFloat {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-12px) scale(1.03); }
+}
+
+.burst-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+}
+
+/* Smoky foggy full overlay */
+.smoke-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 240, 245, 0.98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease-in-out;
+}
+
+/* ==========================================================================
+   SCREEN 4 SPECIFIC DECORATIONS (Falling Text Framework)
+   ========================================================================== */
+.falling-letters-container {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 20px;
+}
+
+.drop-letter {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ff477e;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    opacity: 0;
+    transform: translateY(-100px);
+    animation: dropDownLetter 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes dropDownLetter {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.center-reveal-msg {
+    width: 100%;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 34px;
+    color: #d12d59;
+    line-height: 1.4;
+    padding: 0 10px;
+    margin-top: 40px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.center-reveal-msg.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.countdown-display {
+    font-size: 60px;
+    font-weight: 700;
+    color: #ff6b8b;
+    margin-top: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+
+.hidden-element {
+    display: none !important;
+}
+
+/* ==========================================================================
+   SCREEN 5 SPECIFIC DECORATIONS (Birthday Cake Logic Styles)
+   ========================================================================== */
+.decorated-header {
+    font-size: 20px;
+    color: #ff477e;
+    text-align: center;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.cake-container {
+    width: 240px;
+    height: 240px;
+    position: relative;
+    margin-top: 60px;
+}
+
+.cake-glow {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(255,182,193,0.6) 0%, transparent 70%);
+}
+
+.cake-tier {
+    background: linear-gradient(to right, #ffccd5, #ffb6c1);
+    border-radius: 12px 12px 2px 2px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 4px 6px rgba(255,255,255,0.4), 0 6px 12px rgba(0,0,0,0.05);
+}
+
+.base-tier {
+    width: 200px;
+    height: 75px;
+    bottom: 10px;
+    background: linear-gradient(to right, #fca3b7, #fa8fa7);
+}
+
+.top-tier {
+    width: 140px;
+    height: 65px;
+    bottom: 85px;
+}
+
+.candle {
+    width: 8px;
+    height: 35px;
+    background: linear-gradient(to right, #ffd700, #ffeb3b);
+    position: absolute;
+    bottom: 150px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+.flame {
+    width: 12px;
+    height: 18px;
+    background: #ff9800;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.6s infinite alternate;
+    box-shadow: 0 0 10px #ffeb3b;
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-48%) scale(1.1) rotate(3deg); }
+}
+
+.cake-cut-line {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    width: 3px;
+    height: 140px;
+    background: rgba(255, 71, 126, 0.75);
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+    z-index: 15;
+}
+
+.knife-element {
+    position: absolute;
+    font-size: 38px;
+    top: -20px;
+    left: 10px;
+    cursor: grab;
+    z-index: 20;
+    user-select: none;
+    touch-action: none;
+    filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.15));
+}
+
+/* ==========================================================================
+   SCREEN 6 SPECIFIC DECORATIONS (Wish Cards Matrix Framework)
+   ========================================================================== */
+.cards-matrix {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    padding: 0 5px;
+}
+
+.flip-card {
+    width: 100%;
+    height: 90px;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+}
+
+.card-front {
+    background: #ffffff;
+    color: #ff6b8b;
+    border: 2px dashed #ffccd5;
+    font-weight: 600;
+    font-size: 16px;
+    gap: 8px;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #fff0f3, #ffe3e8);
+    color: #d12d59;
+    transform: rotateY(180deg);
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+    border: 1px solid #ffccd5;
+}
+
+/* ==========================================================================
+   SCREEN 7 SPECIFIC DECORATIONS (Elegant Full-Display Scroll Letter)
+   ========================================================================== */
+#screen7 {
+    background-color: #fff9fa;
+    padding: 50px 24px 30px 24px !important;
+}
+
+.letter-scroll-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(255, 182, 193, 0.25);
+    border: 1px solid rgba(255, 204, 213, 0.5);
+}
+
+/* Custom internal container letter scrollbar styling mapping */
+.letter-scroll-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+.letter-scroll-wrapper::-webkit-scrollbar-thumb {
+    background: #ffccd5;
+    border-radius: 2px;
+}
+
+.letter-header {
+    margin-bottom: 20px;
+    border-bottom: 1px linear-gradient(to right, #ffccd5, transparent);
+    padding-bottom: 12px;
+}
+
+.letter-header h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff6b8b;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.letter-header h1 {
+    font-size: 28px;
+    color: #cc294f;
+    font-weight: 700;
+}
+
+.letter-body-paragraph {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #555555;
+    text-align: justify;
+    font-weight: 400;
+}
+
+.letter-signature-footer {
+    margin-top: 30px;
+    text-align: right;
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    color: #ff477e;
+    font-weight: 700;
+    padding-top: 10px;
+}
+
+/* ==========================================================================
+   GLOBAL ANIMATION POP DICTIONARY
+   ========================================================================== */
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
